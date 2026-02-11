@@ -1,0 +1,26 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum PolicyDecision {
+  ALLOW
+  BLOCK
+  REDACT
+}
+
+model AgentEvent {
+  id         String         @id @default(uuid())
+  actionType String
+  toolName   String
+  payload    String
+  decision   PolicyDecision
+  riskScore  Int
+  reason     String
+  createdBy  String
+  createdAt  DateTime       @default(now())
+}

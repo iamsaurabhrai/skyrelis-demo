@@ -1,0 +1,26 @@
+node_modules
+.pnpm-store
+.turbo
+dist
+build
+coverage
+.env
+.env.*
+.DS_Store
+*.log
+apps/api/prisma/dev.db
+
+
+# Terraform
+infra/
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+*.tfvars.json
+.terraform.lock.hcl
+
+# Deployment artifacts
+apps/*/Dockerfile
+docker-compose.yml
+.aws-sam/
